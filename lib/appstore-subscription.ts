@@ -7,8 +7,10 @@ import { getDb, withTransaction } from './db';
 import { SUBSCRIPTION_LIMITS } from './saas-pricing';
 import { appstoreEnv, appstoreAdapter } from './payments/appstore-adapter';
 import { siteConfig } from './site-config';
+import { brand } from './brand';
 
-export const APPSTORE_PRO_MONTHLY = 'pro.monthly.cny.149';
+/** The plan's product id in the App Store (pricing.json); empty = not sold there. */
+export const APPSTORE_PRO_MONTHLY = brand.pricing.cn?.pro?.products?.appstore ?? '';
 export const APPSTORE_PRO_FEATURE = 'pro.appstore';
 export class SubscriptionRejected extends Error {
   constructor(public readonly code: string) { super(code); }
@@ -16,7 +18,7 @@ export class SubscriptionRejected extends Error {
 const reject = (code: string): never => { throw new SubscriptionRejected(code); };
 
 export function appstoreSubscriptionCapability() {
-  return { available: process.env.APPSTORE_SUBSCRIPTIONS_ENABLED === 'true'
+  return { available: !!APPSTORE_PRO_MONTHLY && process.env.APPSTORE_SUBSCRIPTIONS_ENABLED === 'true'
     && siteConfig.currency === 'CNY' && appstoreAdapter.isConfigured(), productId: APPSTORE_PRO_MONTHLY };
 }
 
@@ -55,7 +57,7 @@ function iso(value: number | undefined): string {
 export function applyAppstoreSubscription(tx: JWSTransactionDecodedPayload, expectedUserId?: string,
   renewal?: JWSRenewalInfoDecodedPayload, refundReversed = false) {
   if (siteConfig.currency !== 'CNY' || tx.environment !== appstoreEnv()) reject('environment_mismatch');
-  if (tx.productId !== APPSTORE_PRO_MONTHLY || tx.type !== 'Auto-Renewable Subscription' || tx.inAppOwnershipType !== 'PURCHASED') reject('invalid_product');
+  if (!APPSTORE_PRO_MONTHLY || tx.productId !== APPSTORE_PRO_MONTHLY || tx.type !== 'Auto-Renewable Subscription' || tx.inAppOwnershipType !== 'PURCHASED') reject('invalid_product');
   const transactionId = tx.transactionId;
   const original = tx.originalTransactionId;
   if (!transactionId || !original || !tx.appAccountToken || !Number.isSafeInteger(tx.signedDate)) reject('invalid_transaction');
