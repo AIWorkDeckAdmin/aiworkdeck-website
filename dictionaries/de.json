@@ -750,9 +750,9 @@
     "webTemplateBtn": "Web-Plugin-Vorlage herunterladen",
     "webDocLink": "SDK-Schnellstart",
     "filePick": "Klicken Sie, um das Plugin-Paket (.zip) auszuwählen",
-    "priceLabel": "Preis (CNY)",
-    "priceHint": "0 = kostenlos; leer lassen, um den Preis der vorherigen Version beizubehalten. Bis zu CNY 1999. Kostenpflichtige Einträge: Sie erhalten [[share.author]] % des Verkaufspreises als Credits (nicht auszahlbar). {terms}",
-    "priceInvalid": "Der Preis muss 0 (kostenlos) oder zwischen 0,01 und 1999 CNY liegen",
+    "priceLabel": "Preis ([[price.currency]])",
+    "priceHint": "0 = kostenlos; leer lassen, um den Preis der vorherigen Version beizubehalten. Bis zu [[price.currency]] 1999. Kostenpflichtige Einträge: Sie erhalten [[share.author]] % des Verkaufspreises als Credits (nicht auszahlbar). {terms}",
+    "priceInvalid": "Der Preis muss 0 (kostenlos) oder zwischen 0,01 und 1999 [[price.currency]] liegen",
     "priceUnavailable": "Kostenpflichtige Einreichungen sind auf dieser Website noch nicht geöffnet. {terms}",
     "termsLink": "Siehe Nutzungsbedingungen, Abschnitt 6.",
     "submitFailed": "Einreichung fehlgeschlagen",
@@ -857,9 +857,9 @@
       "promptPlaceholder": "# Prüfung von Arbeitsverträgen\n\nSie sind ein in China zugelassener Anwalt, spezialisiert auf Arbeitsrecht.\n\n## Arbeitsablauf\n1. Lesen Sie das Dokument vollständig;\n2. Prüfen Sie Klausel für Klausel: Probezeit, Wettbewerbsverbot, Vertragsstrafen, Arbeitszeiten, Kündigung;\n3. Nennen Sie bei jedem Problem: das Zitat, das Risiko, eine sofort einsetzbare Formulierung;\n4. Erstellen Sie ein Word-Prüfprotokoll.\n\n## Anforderungen\n- Einstufen der Risiken in hoch / mittel / gering;\n- Jede Gesetzesstelle vor dem Zitieren überprüfen;\n- Bei Unsicherheit es sagen; niemals Gesetze oder Urteile erfinden.",
       "output": "Wie das Ergebnis aussehen soll (optional)",
       "outputPlaceholder": "z. B. Ein Review-Memo mit einer Gesamtbewertung, einer Risikoliste (Zitat / Risiko / Formulierungsvorschlag) und weiteren Empfehlungen.",
-      "price": "Preis (CNY)",
+      "price": "Preis ([[price.currency]])",
       "pricePlaceholder": "0",
-      "priceHint": "0 = kostenlos. Bis zu CNY 1999. Kostenpflichtige Einträge: Sie erhalten [[share.author]] % des Verkaufspreises als Credits (nicht auszahlbar). {terms}",
+      "priceHint": "0 = kostenlos. Bis zu [[price.currency]] 1999. Kostenpflichtige Einträge: Sie erhalten [[share.author]] % des Verkaufspreises als Credits (nicht auszahlbar). {terms}",
       "priceUnavailable": "Kostenpflichtige Einreichungen sind auf dieser Website noch nicht geöffnet. {terms}",
       "termsLink": "Siehe Nutzungsbedingungen, Abschnitt 6."
     },
@@ -881,7 +881,7 @@
       "unauthorized": "Bitte melden Sie sich zuerst an",
       "generic": "Etwas ist schiefgelaufen, bitte versuchen Sie es erneut",
       "invalid_category": "Ungültige Kategorie",
-      "invalid_price": "Der Preis muss 0 (kostenlos) oder zwischen CNY 0,01 und 1999 liegen"
+      "invalid_price": "Der Preis muss 0 (kostenlos) oder zwischen [[price.currency]] 0,01 und 1999 liegen"
     },
     "aiAssist": {
       "title": "Lassen Sie die KI Ihr Skill entwerfen",
@@ -903,6 +903,7 @@
         "ai_cancelled": "Generierung abgebrochen."
       },
       "consent": "Ich verstehe, dass dieses Briefing zur Erstellung des Entwurfs an OpenRouter, Inc. (USA) gesendet wird, und stimme dieser Übermittlung zu.",
+      "consentMainland": "Ich verstehe, dass dieses Briefing zur Erstellung des Entwurfs über den chinesischen Server von [[brand]] an den Pekinger Zugangspunkt von Alibaba Cloud Model Studio gesendet und vom Anbieter des gewählten Modells verarbeitet wird. Maßgeblich sind die Bereitstellungsangaben des gewählten Modells; einige Modelle können Daten außerhalb Festlandchinas verarbeiten. Ich stimme dieser Übermittlung zu.",
       "consentLink": "Datenschutzerklärung · grenzüberschreitende Übermittlungen",
       "progress": "Generierung — {chars} Zeichen bisher, {seconds} s vergangen",
       "cancel": "Abbrechen",
@@ -910,7 +911,7 @@
       "progressReasoning": "Tiefes Nachdenken — {chars} Reasoning-Zeichen, {seconds} s vergangen",
       "modelLabel": "Modell",
       "deepHint": "Modelle mit vertieftem Nachdenken sind langsamer, aber gründlicher — bitte haben Sie Geduld",
-      "billingCharged": "Dieser Durchlauf hat {amount} gekostet, von Ihrem Guthaben abgezogen",
+      "billingCharged": "Dieser Durchlauf hat etwa {amount} gekostet, gedeckt durch Ihr Guthaben",
       "billingOnHouse": "Dieser Durchlauf hat {amount} gekostet — Guthaben unzureichend, diesmal auf Kosten des Hauses",
       "billingBalance": "Guthaben {balance}"
     },
@@ -946,7 +947,7 @@
         "publishHint": "Durch die Veröffentlichung wird sie im Marketplace gelistet."
       },
       "billing": {
-        "charged": "Dieser Durchgang kostete {amount} und wurde von Ihrem Guthaben abgezogen",
+        "charged": "Dieser Durchgang kostete etwa {amount}, gedeckt durch Ihr Guthaben",
         "onHouse": "Dieser Durchgang kostete {amount} — Guthaben unzureichend, diesmal auf Kosten des Hauses"
       },
       "balanceLine": "Guthaben {balance} · Die Generierung wird nach tatsächlichen Kosten abgerechnet, Anmelde-Guthaben wird zuerst verwendet",
@@ -1171,7 +1172,8 @@
     "recharge": "Aufladen",
     "ledgerTitle": "Transaktionen",
     "ledgerEmpty": "Noch keine Transaktionen",
-    "aiCarryLine": "Kleine KI-Gebühren werden zusammengerechnet und in ganzen Cent von Ihrem Guthaben abgebucht. Noch nicht abgebucht: {amount}.",
+    "aiCarryLine": "Kleine Gebühren werden zusammengerechnet und in Schritten von {unit} von Ihrem Guthaben abgebucht. Noch nicht abgebucht: {amount}.",
+    "searchPriceCorrection": "Preiskorrektur für die Websuche",
     "colTime": "Zeit",
     "colKind": "Typ",
     "colAmount": "Betrag",
@@ -1287,7 +1289,6 @@
       "Transaktionsaufzeichnungen können nicht gelöscht werden, da die Aufbewahrung gesetzlich vorgeschrieben ist, aber sie tragen nicht mehr Ihre Identität.",
       "Eingereichte Skills und Plugins bleiben im Marketplace (gutgeschrieben an „Gelöschter Benutzer“, kostenpflichtige werden kostenlos); bereits verteilte Kopien sind nicht betroffen."
     ],
-    "dangerFactOneSite": "Gekaufte Skills, Plugins und Funktionen können nicht wiederhergestellt werden.",
     "dangerConfirmHint": "Zur Bestätigung geben Sie Ihren Benutzernamen genau ein:",
     "dangerConfirmPlaceholder": "Geben Sie Ihren Benutzernamen ein",
     "dangerCancel": "Abbrechen",
@@ -1527,7 +1528,8 @@
       "fetchedAt": "Aktualisiert {time}"
     },
     "rechargeProTip": "Tipp: Personal Pro kostet aktuell {intro}/Monat (statt {monthly}/Monat) und enthält {monthlyCredits} Credits pro 30 Tage sowie 3 GB Cloud.",
-    "rechargeProTipCta": "Stattdessen Personal Pro für [[price.intro]] wählen ->"
+    "rechargeProTipCta": "Stattdessen Personal Pro für [[price.intro]] wählen ->",
+    "dangerFactOneSite": "Gekaufte Skills, Plugins und Funktionen können nicht wiederhergestellt werden."
   },
   "purchase": {
     "buy": "Kaufen",

@@ -725,9 +725,9 @@
     "webTemplateBtn": "下载 Web 插件模板",
     "webDocLink": "SDK 快速上手",
     "filePick": "点击选择插件包（.zip）",
-    "priceLabel": "价格（元）",
-    "priceHint": "0 为免费，留空沿用上一版本的价格，最高 1999 元。付费条目成交后，你按成交金额的 [[share.author]]% 获得 Credits（不可提现）。{terms}",
-    "priceInvalid": "价格需为 0（免费）或 0.01 到 1999 元",
+    "priceLabel": "价格（[[price.currency]]）",
+    "priceHint": "0 为免费，留空沿用上一版本的价格，最高 1999 [[price.currency]]。付费条目成交后，你按成交金额的 [[share.author]]% 获得 Credits（不可提现）。{terms}",
+    "priceInvalid": "价格需为 0（免费）或 0.01 到 1999 [[price.currency]]",
     "priceUnavailable": "本站尚未开放付费投稿。{terms}",
     "termsLink": "详见服务条款第六条。",
     "submitFailed": "提交失败",
@@ -832,9 +832,9 @@
       "promptPlaceholder": "# 劳动合同审查\n\n你是一名擅长劳动法的中国执业律师。\n\n## 工作流程\n1. 读取文档，通读全文；\n2. 逐条排查：试用期、竞业限制、违约金、加班与工时、解除条件；\n3. 每个问题给出：原文摘录 → 风险说明 → 可直接替换的修改建议；\n4. 生成 Word 审查意见。\n\n## 要求\n- 风险分高/中/低三级；\n- 引用法条前先查法规核实；\n- 不确定就说明，不得编造法条或判例。",
       "output": "成果长什么样（选填）",
       "outputPlaceholder": "如：输出《审查意见》，分总体评价、风险清单（原文 / 风险 / 修改建议）、补充建议三部分。",
-      "price": "价格（元）",
+      "price": "价格（[[price.currency]]）",
       "pricePlaceholder": "0",
-      "priceHint": "0 为免费，最高 1999 元。付费条目成交后，你按成交金额的 [[share.author]]% 获得 Credits（不可提现）。{terms}",
+      "priceHint": "0 为免费，最高 1999 [[price.currency]]。付费条目成交后，你按成交金额的 [[share.author]]% 获得 Credits（不可提现）。{terms}",
       "priceUnavailable": "本站尚未开放付费投稿。{terms}",
       "termsLink": "详见服务条款第六条。"
     },
@@ -856,7 +856,7 @@
       "unauthorized": "请先登录",
       "generic": "提交失败，请稍后再试",
       "invalid_category": "分类不合法",
-      "invalid_price": "价格需为 0（免费）或 0.01 到 1999 元"
+      "invalid_price": "价格需为 0（免费）或 0.01 到 1999 [[price.currency]]"
     },
     "aiAssist": {
       "title": "AI 帮你写 Skill",
@@ -878,6 +878,7 @@
         "ai_cancelled": "已取消生成。"
       },
       "consent": "我了解这段说明会发送至境外的 OpenRouter, Inc.（美国）用于生成草稿，并同意此次传输。",
+      "consentMainland": "我了解这段说明会经 [[brand]] 国内服务器发送至阿里云百炼北京接入点，再由所选模型的实际供应商处理，用于生成草稿；处理地域取决于所选模型的部署说明，部分模型可能在中国境外处理。我同意此次传输。",
       "consentLink": "隐私政策·个人信息出境",
       "progress": "正在生成，已产出 {chars} 字 · 用时 {seconds} 秒",
       "cancel": "取消",
@@ -885,7 +886,7 @@
       "progressReasoning": "正在深度思考，已推理 {chars} 字 · 用时 {seconds} 秒",
       "modelLabel": "模型",
       "deepHint": "深度思考模型更慢但更周全，请耐心等待",
-      "billingCharged": "本轮消耗 {amount}，已从你的余额抵扣",
+      "billingCharged": "本轮消耗约 {amount}，由你的余额支付",
       "billingOnHouse": "本轮消耗 {amount}，余额不足，此次由平台承担",
       "billingBalance": "余额 {balance}"
     },
@@ -921,7 +922,7 @@
         "publishHint": "发布即上架插件市场"
       },
       "billing": {
-        "charged": "本轮消耗 {amount}，已从你的余额抵扣",
+        "charged": "本轮消耗约 {amount}，由你的余额支付",
         "onHouse": "本轮消耗 {amount}，余额不足，此次由平台承担"
       },
       "balanceLine": "余额 {balance} · 生成按实际用量计，优先使用注册赠额",
@@ -1143,7 +1144,8 @@
     "recharge": "充值",
     "ledgerTitle": "余额流水",
     "ledgerEmpty": "暂无流水记录",
-    "aiCarryLine": "不足 1 美分的 AI 费用会先累计，凑满整美分时再从余额扣除。尚未扣除：{amount}。",
+    "aiCarryLine": "不足 {unit} 的费用会先累计，凑满 {unit} 再从余额扣除。尚未扣除：{amount}。",
+    "searchPriceCorrection": "网页搜索价格更正",
     "colTime": "时间",
     "colKind": "类型",
     "colAmount": "金额",
@@ -1259,7 +1261,6 @@
       "交易记录因法定留存义务不能删除，但会与你的身份解除关联。",
       "你提交的 Skill 与插件仍留在市场（作者显示为「已注销用户」，付费的改为免费），已分发的副本不受影响。"
     ],
-    "dangerFactOneSite": "已购的 Skill、插件与功能无法再取回。",
     "dangerConfirmHint": "确认无误，请逐字输入你的用户名：",
     "dangerConfirmPlaceholder": "输入用户名",
     "dangerCancel": "取消",
@@ -1499,7 +1500,8 @@
       "fetchedAt": "更新于 {time}"
     },
     "rechargeProTip": "小贴士：当前个人 Pro 首月仅 {intro}（原价 {monthly}/月），即享每 30 天 {monthlyCredits} Credits、3GB 云空间及不限量剪贴板，比单充更划算。",
-    "rechargeProTipCta": "改为 [[price.intro]] 开通个人 Pro →"
+    "rechargeProTipCta": "改为 [[price.intro]] 开通个人 Pro →",
+    "dangerFactOneSite": "已购的 Skill、插件与功能无法再取回。"
   },
   "purchase": {
     "buy": "购买",

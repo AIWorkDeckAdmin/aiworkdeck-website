@@ -723,9 +723,9 @@
     "webTemplateBtn": "Muat turun templat plugin Web",
     "webDocLink": "Mula pantas SDK",
     "filePick": "Klik untuk memilih pakej plugin (.zip)",
-    "priceLabel": "Harga (CNY)",
-    "priceHint": "0 = percuma; biarkan kosong untuk mengekalkan harga versi sebelumnya. Sehingga CNY 1999. Entri berbayar: anda menerima [[share.author]]% daripada nilai jualan sebagai Credits (tidak boleh dikeluarkan). {terms}",
-    "priceInvalid": "Harga mesti 0 (percuma) atau antara 0.01 hingga 1999 CNY",
+    "priceLabel": "Harga ([[price.currency]])",
+    "priceHint": "0 = percuma; biarkan kosong untuk mengekalkan harga versi sebelumnya. Sehingga [[price.currency]] 1999. Entri berbayar: anda menerima [[share.author]]% daripada nilai jualan sebagai Credits (tidak boleh dikeluarkan). {terms}",
+    "priceInvalid": "Harga mesti 0 (percuma) atau antara 0.01 hingga 1999 [[price.currency]]",
     "priceUnavailable": "Penyerahan berbayar belum dibuka di laman ini. {terms}",
     "termsLink": "Lihat Terma, seksyen 6.",
     "submitFailed": "Penghantaran gagal",
@@ -830,9 +830,9 @@
       "promptPlaceholder": "# Semakan Kontrak Pekerjaan\n\nAnda seorang peguam PRC yang pakar dalam undang-undang buruh.\n\n## Aliran Kerja\n1. Baca dokumen dengan sepenuhnya;\n2. Periksa klausa demi klausa: percubaan, sekaran tidak bersaing, penalti, waktu kerja, penamatan;\n3. Untuk setiap isu: petik teks, terangkan risiko, berikan ayat sedia tampal;\n4. Hasilkan memorandum semakan Word.\n\n## Keperluan\n- Kedudukkan risiko sebagai tinggi / sederhana / rendah;\n- Sahkan setiap undang-undang sebelum memetiknya;\n- Nyatakan apabila tidak pasti; jangan sesekali reka undang-undang atau rujukan kes.",
       "output": "Bentuk hasil akhir (pilihan)",
       "outputPlaceholder": "cth. Memorandum semakan dengan penilaian keseluruhan, senarai risiko (petikan / risiko / pindaan dicadangkan), dan cadangan lanjut.",
-      "price": "Harga (CNY)",
+      "price": "Harga ([[price.currency]])",
       "pricePlaceholder": "0",
-      "priceHint": "0 = percuma. Sehingga CNY 1999. Entri berbayar: anda menerima [[share.author]]% daripada nilai jualan sebagai Credits (tidak boleh dikeluarkan). {terms}",
+      "priceHint": "0 = percuma. Sehingga [[price.currency]] 1999. Entri berbayar: anda menerima [[share.author]]% daripada nilai jualan sebagai Credits (tidak boleh dikeluarkan). {terms}",
       "priceUnavailable": "Penyerahan berbayar belum dibuka di laman ini. {terms}",
       "termsLink": "Lihat Terma, seksyen 6."
     },
@@ -854,7 +854,7 @@
       "unauthorized": "Sila log masuk terlebih dahulu",
       "generic": "Sesuatu telah berlaku, sila cuba semula",
       "invalid_category": "Kategori tidak sah",
-      "invalid_price": "Harga mesti 0 (percuma) atau antara CNY 0.01 dan 1999"
+      "invalid_price": "Harga mesti 0 (percuma) atau antara [[price.currency]] 0.01 dan 1999"
     },
     "aiAssist": {
       "title": "Biar AI draf Skill anda",
@@ -876,6 +876,7 @@
         "ai_cancelled": "Penjanaan dibatalkan."
       },
       "consent": "Saya memahami bahwa ringkasan ini akan dihantar ke OpenRouter, Inc. (Amerika Syarikat) untuk menjana draf, dan saya bersetuju dengan pemindahan tersebut.",
+      "consentMainland": "Saya memahami bahwa ringkasan ini akan dihantar melalui pelayan [[brand]] di China ke titik akses Beijing Alibaba Cloud Model Studio dan diproses oleh pembekal model yang dipilih untuk menjana draf. Lokasi pemprosesan mengikut penempatan model yang dipilih; sesetengah model mungkin memproses data di luar tanah besar China. Saya bersetuju dengan pemindahan tersebut.",
       "consentLink": "Dasar Privasi · pemindahan merentasi sempadan",
       "progress": "Sedang menjana — {chars} aksara setakat ini, {seconds} saat berlalu",
       "cancel": "Batal",
@@ -883,7 +884,7 @@
       "progressReasoning": "Fikiran mendalam — {chars} aksara penaakulan, {seconds} saat berlalu",
       "modelLabel": "Model",
       "deepHint": "Model fikiran mendalam lebih perlahan tetapi lebih menyeluruh — sila bersabar",
-      "billingCharged": "Penggunaan ini menelan kos {amount}, ditolak daripada baki anda",
+      "billingCharged": "Penggunaan ini menelan kos kira-kira {amount}, ditanggung oleh baki anda",
       "billingOnHouse": "Penggunaan ini menelan kos {amount} — baki tidak mencukupi, kali ini percuma daripada kami",
       "billingBalance": "Baki {balance}"
     },
@@ -919,7 +920,7 @@
         "publishHint": "Penerbitan akan menyenaraikannya di Pasaran."
       },
       "billing": {
-        "charged": "Pusingan ini menelan kos {amount}, ditolak daripada baki anda",
+        "charged": "Pusingan ini menelan kos kira-kira {amount}, ditanggung oleh baki anda",
         "onHouse": "Pusingan ini menelan kos {amount} — baki tidak mencukupi, kali ini percuma"
       },
       "balanceLine": "Baki {balance} · Penjanaan dikenakan mengikut kos sebenar, kredit pendaftaran digunakan dahulu",
@@ -1141,7 +1142,8 @@
     "recharge": "Tambah nilai",
     "ledgerTitle": "Transaksi",
     "ledgerEmpty": "Tiada transaksi lagi",
-    "aiCarryLine": "Caj AI yang kecil dijumlahkan dan ditolak daripada baki anda dalam sen penuh. Belum ditolak: {amount}.",
+    "aiCarryLine": "Caj kecil dijumlahkan dan ditolak daripada baki anda dalam gandaan {unit}. Belum ditolak: {amount}.",
+    "searchPriceCorrection": "Pembetulan harga carian web",
     "colTime": "Masa",
     "colKind": "Jenis",
     "colAmount": "Jumlah",
@@ -1257,7 +1259,6 @@
       "Rekod transaksi tidak boleh dipadam kerana penyimpanan diwajibkan oleh undang-undang, tetapi rekod tersebut tidak lagi mengandungi identiti anda.",
       "Kemahiran dan pemalam yang anda hantar kekal di marketplace (dikreditkan kepada \"Pengguna yang dipadam\", dan yang berbayar ditukar kepada percuma); salinan yang telah diedarkan tidak terjejas."
     ],
-    "dangerFactOneSite": "Kemahiran, pemalam dan ciri yang anda beli tidak boleh dipulihkan.",
     "dangerConfirmHint": "Untuk pengesahan, taip nama pengguna anda dengan tepat:",
     "dangerConfirmPlaceholder": "Taip nama pengguna anda",
     "dangerCancel": "Batal",
@@ -1497,7 +1498,8 @@
       "fetchedAt": "Dikemas kini {time}"
     },
     "rechargeProTip": "Tip: Personal Pro kini {intro}/bln (biasa {monthly}/bln) termasuk {monthlyCredits} Credits setiap 30 hari dan storan awan 3GB.",
-    "rechargeProTipCta": "Dapatkan Personal Pro dengan [[price.intro]] ->"
+    "rechargeProTipCta": "Dapatkan Personal Pro dengan [[price.intro]] ->",
+    "dangerFactOneSite": "Kemahiran, pemalam dan ciri yang anda beli tidak boleh dipulihkan."
   },
   "purchase": {
     "buy": "Beli",

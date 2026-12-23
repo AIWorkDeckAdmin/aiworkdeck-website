@@ -751,9 +751,9 @@
     "webTemplateBtn": "Scarica il template per plugin Web",
     "webDocLink": "Guida rapida all'SDK",
     "filePick": "Fai clic per scegliere il pacchetto del plugin (.zip)",
-    "priceLabel": "Prezzo (CNY)",
-    "priceHint": "0 = gratuito; lascia vuoto per mantenere il prezzo della versione precedente. Fino a CNY 1999. Voci a pagamento: ricevi il [[share.author]]% dell’importo della vendita in Credits (non prelevabili). {terms}",
-    "priceInvalid": "Il prezzo deve essere 0 (gratuito) o compreso tra 0,01 e 1999 CNY",
+    "priceLabel": "Prezzo ([[price.currency]])",
+    "priceHint": "0 = gratuito; lascia vuoto per mantenere il prezzo della versione precedente. Fino a [[price.currency]] 1999. Voci a pagamento: ricevi il [[share.author]]% dell’importo della vendita in Credits (non prelevabili). {terms}",
+    "priceInvalid": "Il prezzo deve essere 0 (gratuito) o compreso tra 0,01 e 1999 [[price.currency]]",
     "priceUnavailable": "Gli invii a pagamento non sono ancora aperti su questo sito. {terms}",
     "termsLink": "Vedi i Termini, sezione 6.",
     "submitFailed": "Invio non riuscito",
@@ -858,9 +858,9 @@
       "promptPlaceholder": "# Revisione del contratto di lavoro\n\nSei un avvocato della RPC specializzato in diritto del lavoro.\n\n## Flusso di lavoro\n1. Leggi il documento per intero;\n2. Verifica clausola per clausola: periodo di prova, patto di non concorrenza, penali, orario di lavoro, recesso;\n3. Per ogni problema: cita il testo, spiega il rischio, fornisci una formulazione pronta da incollare;\n4. Redigi una nota di revisione in Word.\n\n## Requisiti\n- Classifica i rischi in alto / medio / basso;\n- Verifica ogni norma prima di citarla;\n- Dichiara quando non sei sicuro; non inventare mai leggi o riferimenti giurisprudenziali.",
       "output": "Com'è fatto il deliverable (facoltativo)",
       "outputPlaceholder": "ad es. Un memo di revisione con una valutazione complessiva, un elenco dei rischi (citazione / rischio / formulazione suggerita) e ulteriori raccomandazioni.",
-      "price": "Prezzo (CNY)",
+      "price": "Prezzo ([[price.currency]])",
       "pricePlaceholder": "0",
-      "priceHint": "0 = gratuito. Fino a CNY 1999. Voci a pagamento: ricevi il [[share.author]]% dell’importo della vendita in Credits (non prelevabili). {terms}",
+      "priceHint": "0 = gratuito. Fino a [[price.currency]] 1999. Voci a pagamento: ricevi il [[share.author]]% dell’importo della vendita in Credits (non prelevabili). {terms}",
       "priceUnavailable": "Gli invii a pagamento non sono ancora aperti su questo sito. {terms}",
       "termsLink": "Vedi i Termini, sezione 6."
     },
@@ -882,7 +882,7 @@
       "unauthorized": "Accedi prima di continuare",
       "generic": "Si è verificato un errore, riprova",
       "invalid_category": "Categoria non valida",
-      "invalid_price": "Il prezzo deve essere 0 (gratuito) o tra 0,01 e 1999 CNY"
+      "invalid_price": "Il prezzo deve essere 0 (gratuito) o tra 0,01 e 1999 [[price.currency]]"
     },
     "aiAssist": {
       "title": "Lascia che l'IA rediga la tua skill",
@@ -904,6 +904,7 @@
         "ai_cancelled": "Generazione annullata."
       },
       "consent": "Comprendo che questo brief sarà inviato a OpenRouter, Inc. (Stati Uniti) per generare la bozza, e acconsento a tale trasferimento.",
+      "consentMainland": "Comprendo che questo brief sarà inviato, tramite il server cinese di [[brand]], al punto di accesso di Pechino di Alibaba Cloud Model Studio e trattato dal fornitore del modello scelto per generare la bozza. Vale il luogo di distribuzione del modello scelto; alcuni modelli possono trattare dati fuori dalla Cina continentale. Acconsento a tale trasferimento.",
       "consentLink": "Informativa sulla privacy · trasferimenti transfrontalieri",
       "progress": "Generazione — {chars} caratteri finora, {seconds} s trascorsi",
       "cancel": "Annulla",
@@ -911,7 +912,7 @@
       "progressReasoning": "Ragionamento approfondito — {chars} caratteri di ragionamento, {seconds} s trascorsi",
       "modelLabel": "Modello",
       "deepHint": "I modelli con ragionamento approfondito sono più lenti ma più accurati — attendere con pazienza",
-      "billingCharged": "Questa esecuzione è costata {amount}, dedotti dal saldo",
+      "billingCharged": "Questa esecuzione è costata circa {amount}, a carico del tuo saldo",
       "billingOnHouse": "Questa esecuzione è costata {amount} — saldo insufficiente, per conto nostro questa volta",
       "billingBalance": "Saldo {balance}"
     },
@@ -947,7 +948,7 @@
         "publishHint": "La pubblicazione la elenca sul Marketplace."
       },
       "billing": {
-        "charged": "Questo turno è costato {amount}, detratto dal tuo saldo",
+        "charged": "Questo turno è costato circa {amount}, a carico del tuo saldo",
         "onHouse": "Questo turno è costato {amount} — saldo insufficiente, offerto dalla casa questa volta"
       },
       "balanceLine": "Saldo {balance} · La generazione è misurata al costo effettivo, i crediti di iscrizione vengono usati per primi",
@@ -1173,7 +1174,8 @@
     "recharge": "Ricarica",
     "ledgerTitle": "Transazioni",
     "ledgerEmpty": "Nessuna transazione per il momento",
-    "aiCarryLine": "I piccoli addebiti IA vengono sommati e detratti dal tuo saldo in centesimi interi. Non ancora detratto: {amount}.",
+    "aiCarryLine": "I piccoli addebiti vengono sommati e detratti dal tuo saldo a scatti di {unit}. Non ancora detratto: {amount}.",
+    "searchPriceCorrection": "Correzione del prezzo della ricerca web",
     "colTime": "Ora",
     "colKind": "Tipo",
     "colAmount": "Importo",
@@ -1289,7 +1291,6 @@
       "I record delle transazioni non possono essere eliminati, poiché la conservazione è richiesta per legge, ma non contengono più la tua identità.",
       "Le competenze e i plugin che hai inviato restano nel marketplace (accreditati a \"Utente eliminato\", e quelli a pagamento diventano gratuiti); le copie già distribuite non sono interessate."
     ],
-    "dangerFactOneSite": "Le competenze, i plugin e le funzionalità acquistati non possono essere recuperati.",
     "dangerConfirmHint": "Per confermare, digita il tuo nome utente esattamente:",
     "dangerConfirmPlaceholder": "Digita il tuo nome utente",
     "dangerCancel": "Annulla",
@@ -1529,7 +1530,8 @@
       "fetchedAt": "Aggiornato {time}"
     },
     "rechargeProTip": "Consiglio: Personal Pro ora costa {intro}/mese (anziché {monthly}/mese) e include {monthlyCredits} Credits ogni 30 giorni e 3 GB cloud.",
-    "rechargeProTipCta": "Attiva Personal Pro a [[price.intro]] ->"
+    "rechargeProTipCta": "Attiva Personal Pro a [[price.intro]] ->",
+    "dangerFactOneSite": "Le competenze, i plugin e le funzionalità acquistati non possono essere recuperati."
   },
   "purchase": {
     "buy": "Acquista",

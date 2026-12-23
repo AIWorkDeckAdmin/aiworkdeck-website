@@ -750,9 +750,9 @@
     "webTemplateBtn": "Web-plugin-template downloaden",
     "webDocLink": "SDK-quickstart",
     "filePick": "Klik om het plugin-pakket (.zip) te kiezen",
-    "priceLabel": "Prijs (CNY)",
-    "priceHint": "0 = gratis; laat leeg om de prijs van de vorige versie te behouden. Maximaal CNY 1999. Betaalde items: u ontvangt [[share.author]]% van het verkoopbedrag als Credits (niet opneembaar). {terms}",
-    "priceInvalid": "De prijs moet 0 (gratis) zijn of tussen 0,01 en 1999 CNY liggen",
+    "priceLabel": "Prijs ([[price.currency]])",
+    "priceHint": "0 = gratis; laat leeg om de prijs van de vorige versie te behouden. Maximaal [[price.currency]] 1999. Betaalde items: u ontvangt [[share.author]]% van het verkoopbedrag als Credits (niet opneembaar). {terms}",
+    "priceInvalid": "De prijs moet 0 (gratis) zijn of tussen 0,01 en 1999 [[price.currency]] liggen",
     "priceUnavailable": "Betaalde inzendingen zijn op deze site nog niet open. {terms}",
     "termsLink": "Zie de Voorwaarden, sectie 6.",
     "submitFailed": "Inzending mislukt",
@@ -857,9 +857,9 @@
       "promptPlaceholder": "# Beoordeling van arbeidsovereenkomsten\n\nU bent een Chinese jurist, gespecialiseerd in arbeidsrecht.\n\n## Werkwijze\n1. Lees het document volledig door;\n2. Controleer clausule voor clausule: proeftijd, concurrentiebeding, boetes, arbeidstijden, beëindiging;\n3. Noem bij elk probleem: de tekst, het risico en een kant-en-klare formulering;\n4. Maak een Word-beoordelingsmemo.\n\n## Vereisten\n- Classificeer risico's als hoog / gemiddeld / laag;\n- Controleer elke wetsbepaling voordat u deze citeert;\n- Zeg het als u het niet zeker weet; verzin nooit wetten of rechtszaken.",
       "output": "Hoe het eindresultaat eruitziet (optioneel)",
       "outputPlaceholder": "bijv. Een beoordelingsmemo met een algemene beoordeling, een risicolijst (citeer / risico / voorgestelde formulering) en verdere aanbevelingen.",
-      "price": "Prijs (CNY)",
+      "price": "Prijs ([[price.currency]])",
       "pricePlaceholder": "0",
-      "priceHint": "0 = gratis. Maximaal CNY 1999. Betaalde items: u ontvangt [[share.author]]% van het verkoopbedrag als Credits (niet opneembaar). {terms}",
+      "priceHint": "0 = gratis. Maximaal [[price.currency]] 1999. Betaalde items: u ontvangt [[share.author]]% van het verkoopbedrag als Credits (niet opneembaar). {terms}",
       "priceUnavailable": "Betaalde inzendingen zijn op deze site nog niet open. {terms}",
       "termsLink": "Zie de Voorwaarden, sectie 6."
     },
@@ -881,7 +881,7 @@
       "unauthorized": "Meld u eerst aan",
       "generic": "Er ging iets mis, probeer het opnieuw",
       "invalid_category": "Ongeldige categorie",
-      "invalid_price": "De prijs moet 0 (gratis) zijn of tussen CNY 0,01 en 1999 liggen"
+      "invalid_price": "De prijs moet 0 (gratis) zijn of tussen [[price.currency]] 0,01 en 1999 liggen"
     },
     "aiAssist": {
       "title": "Laat AI jouw skill opstellen",
@@ -903,6 +903,7 @@
         "ai_cancelled": "Generatie geannuleerd."
       },
       "consent": "Ik begrijp dat deze brief naar OpenRouter, Inc. (Verenigde Staten) wordt verzonden om het concept te genereren, en ik geef toestemming voor die overdracht.",
+      "consentMainland": "Ik begrijp dat deze brief via de Chinese server van [[brand]] naar het toegangspunt in Peking van Alibaba Cloud Model Studio wordt verzonden en door de aanbieder van het gekozen model wordt verwerkt om het concept te genereren. De implementatiegegevens van het gekozen model zijn bepalend; sommige modellen kunnen gegevens buiten het Chinese vasteland verwerken. Ik geef toestemming voor die overdracht.",
       "consentLink": "Privacybeleid · grensoverschrijdende overdrachten",
       "progress": "Genereren — {chars} tekens tot nu toe, {seconds} s verstreken",
       "cancel": "Annuleren",
@@ -910,7 +911,7 @@
       "progressReasoning": "Diep nadenken — {chars} redeneringstekens, {seconds} s verstreken",
       "modelLabel": "Model",
       "deepHint": "Modellen met diep nadenken zijn langzamer maar grondiger — heb geduld",
-      "billingCharged": "Deze uitvoering kostte {amount}, afgetrokken van uw saldo",
+      "billingCharged": "Deze uitvoering kostte ongeveer {amount}, gedekt door uw saldo",
       "billingOnHouse": "Deze uitvoering kostte {amount} — saldo onvoldoende, deze keer van het huis",
       "billingBalance": "Saldo {balance}"
     },
@@ -946,7 +947,7 @@
         "publishHint": "Publiceren plaatst deze op de Marktplaats."
       },
       "billing": {
-        "charged": "Deze beurt kostte {amount}, ingehouden van uw saldo",
+        "charged": "Deze beurt kostte ongeveer {amount}, gedekt door uw saldo",
         "onHouse": "Deze beurt kostte {amount} — saldo ontoereikend, deze keer van het huis"
       },
       "balanceLine": "Saldo {balance} · Generatie wordt afgerekend op werkelijke kosten, aanmeldkredieten worden eerst gebruikt",
@@ -1171,7 +1172,8 @@
     "recharge": "Opwaarderen",
     "ledgerTitle": "Transacties",
     "ledgerEmpty": "Nog geen transacties",
-    "aiCarryLine": "Kleine AI-kosten worden opgeteld en in hele centen van uw saldo afgeschreven. Nog niet afgeschreven: {amount}.",
+    "aiCarryLine": "Kleine kosten worden opgeteld en in stappen van {unit} van uw saldo afgeschreven. Nog niet afgeschreven: {amount}.",
+    "searchPriceCorrection": "Prijscorrectie voor zoeken op het web",
     "colTime": "Tijd",
     "colKind": "Type",
     "colAmount": "Bedrag",
@@ -1287,7 +1289,6 @@
       "Transactieregisters kunnen niet worden verwijderd, omdat bewaring wettelijk verplicht is, maar ze dragen niet langer uw identiteit.",
       "Skills en plugins die u heeft ingediend blijven in de marketplace (vermeld onder \"Verwijderde gebruiker\", en betaalde worden gratis); reeds verspreide kopieën worden niet beïnvloed."
     ],
-    "dangerFactOneSite": "Vaardigheden, plug-ins en functies die u heeft gekocht, kunnen niet worden hersteld.",
     "dangerConfirmHint": "Typ ter bevestiging uw gebruikersnaam exact over:",
     "dangerConfirmPlaceholder": "Typ uw gebruikersnaam",
     "dangerCancel": "Annuleren",
@@ -1527,7 +1528,8 @@
       "fetchedAt": "Bijgewerkt {time}"
     },
     "rechargeProTip": "Tip: Personal Pro is nu {intro}/mnd (normaal {monthly}/mnd) en bevat {monthlyCredits} Credits per 30 dagen en 3GB cloud.",
-    "rechargeProTipCta": "Kies Personal Pro voor [[price.intro]] ->"
+    "rechargeProTipCta": "Kies Personal Pro voor [[price.intro]] ->",
+    "dangerFactOneSite": "Vaardigheden, plug-ins en functies die u heeft gekocht, kunnen niet worden hersteld."
   },
   "purchase": {
     "buy": "Kopen",

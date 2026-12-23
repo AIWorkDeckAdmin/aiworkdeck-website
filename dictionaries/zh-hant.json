@@ -64,7 +64,6 @@
       "交易記錄因法定留存義務不能刪除，但會與你的身份解除關聯。",
       "你提交的 Skill 與外掛仍留在市集（作者顯示為「已註銷使用者」，付費的改為免費），已分發的副本不受影響。"
     ],
-    "dangerFactOneSite": "已購的 Skill、外掛與功能無法再取回。",
     "dangerFailed": "註銷未能完成，帳戶沒有任何改動，請稍後重試。",
     "dangerLead": "這一步不可撤銷。繼續之前請逐條確認：",
     "dangerMismatch": "使用者名稱不一致，請與上面顯示的使用者名稱逐字相同。",
@@ -105,7 +104,8 @@
       "service_spend": "平台服務消費"
     },
     "ledgerEmpty": "暫無流水記錄",
-    "aiCarryLine": "不足 1 美分的 AI 費用會先累計，湊滿整美分時再從餘額扣除。尚未扣除：{amount}。",
+    "aiCarryLine": "不足 {unit} 的費用會先累計，湊滿 {unit} 再從餘額扣除。尚未扣除：{amount}。",
+    "searchPriceCorrection": "網頁搜尋價格更正",
     "ledgerTitle": "餘額流水",
     "loadFailed": "載入失敗，請重新整理重試",
     "membershipBonusLabel": "本檔充值贈送",
@@ -383,7 +383,8 @@
       "fetchedAt": "更新於 {time}"
     },
     "rechargeProTip": "小提示：目前個人 Pro 首月僅 {intro}（原價 {monthly}/月），即享每 30 天 {monthlyCredits} Credits、3GB 雲空間及不限量剪貼簿，比單純儲值更划算。",
-    "rechargeProTipCta": "改為 [[price.intro]] 開通個人 Pro →"
+    "rechargeProTipCta": "改為 [[price.intro]] 開通個人 Pro →",
+    "dangerFactOneSite": "已購的 Skill、外掛與功能無法再取回。"
   },
   "articlesPage": {
     "eyebrow": "文章 · 公眾號",
@@ -1483,9 +1484,9 @@
     "okMsg": "已收到 {id} v{version}，進入人工審核佇列。",
     "pageLead": "外掛與資源包都含可執行載荷：逐版本人工審核，通過後由平台簽章分發。",
     "pageTitle": "提交外掛與資源包",
-    "priceHint": "0 為免費，留空沿用上一版本的價格，最高 1999 元。付費條目成交後，你按成交金額的 [[share.author]]% 獲得 Credits（不可提現）。{terms}",
-    "priceInvalid": "價格需為 0（免費）或 0.01 到 1999 元",
-    "priceLabel": "價格（元）",
+    "priceHint": "0 為免費，留空沿用上一版本的價格，最高 1999 [[price.currency]]。付費條目成交後，你按成交金額的 [[share.author]]% 獲得 Credits（不可提現）。{terms}",
+    "priceInvalid": "價格需為 0（免費）或 0.01 到 1999 [[price.currency]]",
+    "priceLabel": "價格（[[price.currency]]）",
     "priceUnavailable": "本站尚未開放付費投稿。{terms}",
     "termsLink": "詳見服務條款第六條。",
     "refreshBtn": "重新整理",
@@ -2113,10 +2114,11 @@
     },
     "aiAssist": {
       "billingBalance": "餘額 {balance}",
-      "billingCharged": "本輪消耗 {amount}，已從你的餘額抵扣",
+      "billingCharged": "本輪消耗約 {amount}，由你的餘額支付",
       "billingOnHouse": "本輪消耗 {amount}，餘額不足，此次由平台承擔",
       "cancel": "取消",
       "consent": "我瞭解這段說明會發送至境外的 OpenRouter, Inc.（美國）用於生成草稿，並同意此次傳輸。",
+      "consentMainland": "我瞭解這段說明會經 [[brand]] 中國伺服器傳送至阿里雲百煉北京接入點，再由所選模型的實際供應商處理，用於生成草稿；處理地區取決於所選模型的部署說明，部分模型可能在中國境外處理。我同意此次傳輸。",
       "consentLink": "隱私政策·個人資料出境",
       "deepHint": "深度思考模型更慢但更周全，請耐心等待",
       "done": "草稿已填入下方表單，請檢查並按需修改後發佈。",
@@ -2145,7 +2147,7 @@
     "chat": {
       "balanceLine": "餘額 {balance} · 生成按實際用量計，優先使用註冊贈額",
       "billing": {
-        "charged": "本輪消耗 {amount}，已從你的餘額抵扣",
+        "charged": "本輪消耗約 {amount}，由你的餘額支付",
         "onHouse": "本輪消耗 {amount}，餘額不足，此次由平台承擔"
       },
       "deepThinkingNote": "深度思考中，已推理 {chars} 字 · 用時 {seconds} 秒，可停止後換模型重試",
@@ -2200,7 +2202,7 @@
       "invalid_id": "ID 格式不合法：2-50 位小寫字母/數字/連字符",
       "invalid_name": "名稱必填，不超過 60 字",
       "invalid_output": "輸出約定不超過 2000 字",
-      "invalid_price": "價格需為 0（免費）或 0.01 到 1999 元",
+      "invalid_price": "價格需為 0（免費）或 0.01 到 1999 [[price.currency]]",
       "invalid_prompt": "Prompt 必填，不超過 20000 字",
       "invalid_tools": "工具代號只能含字母、數字、下劃線、連字符，最多 30 個",
       "invalid_triggers": "請至少填 1 個觸發詞，每個不超過 40 字，最多 20 個",
@@ -2220,8 +2222,8 @@
       "namePlaceholder": "如 勞動合同審查",
       "output": "成果長什麼樣（選填）",
       "outputPlaceholder": "如：輸出《審查意見》，分總體評價、風險清單（原文 / 風險 / 修改建議）、補充建議三部分。",
-      "price": "價格（元）",
-      "priceHint": "0 為免費，最高 1999 元。付費條目成交後，你按成交金額的 [[share.author]]% 獲得 Credits（不可提現）。{terms}",
+      "price": "價格（[[price.currency]]）",
+      "priceHint": "0 為免費，最高 1999 [[price.currency]]。付費條目成交後，你按成交金額的 [[share.author]]% 獲得 Credits（不可提現）。{terms}",
       "pricePlaceholder": "0",
       "priceUnavailable": "本站尚未開放付費投稿。{terms}",
       "termsLink": "詳見服務條款第六條。",

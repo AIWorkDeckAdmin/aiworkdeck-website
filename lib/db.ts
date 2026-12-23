@@ -3,6 +3,8 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { generateJoinCode } from './join-code';
+import { SITE_ID } from './site-config';
+import { applyServicePrices } from './gateway/price-migration';
 
 /**
  * 统一 SQLite 存储层（PR-W0）。
@@ -724,8 +726,8 @@ export const MIGRATIONS: Array<{ version: number; up: (d: Database.Database) => 
     //
     // 为什么这次是 UPDATE 而不是 INSERT OR IGNORE：迁移 13 刻意不覆盖手工调过的行，
     // 但在本次改动之前**根本没有调价的正路**（admin 定价页与这条迁移同一个 PR），
-    // 生产库里的值只能是迁移 13 那批占位值。这是最后一次由迁移改价；此后单价的唯一
-    // 权威变更入口是 admin 页，不会再有迁移来盖掉人调的数。
+    // 生产库里的值只能是迁移 13 那批占位值。此后单价由 admin 页改；
+    // 迁移再改价（迁移 64，机主 2026-12-23 批准）只动仍是记录在案旧值的行，人调过的行一律不碰，只留日志。
     //
     // tts/voices 不在列内：它是「列一次音色」的 0 价行，成本恒 0，加价率对它没有意义。
     version: 14,
@@ -1984,6 +1986,50 @@ export const MIGRATIONS: Array<{ version: number; up: (d: Database.Database) => 
     up(d) {
       if (!(d.prepare('PRAGMA table_info(cost_account)').all() as { name: string }[]).some(c => c.name === 'billingJson')) {
         d.exec('ALTER TABLE cost_account ADD COLUMN billingJson TEXT');
+      }
+    },
+  },
+  {
+    // AI charges at exactly cost × margin (lib/ai-carry.ts). ai_charge_carry: what is left below one cent, per account
+    // and payer, as an exact decimal string of cents. chargeExact: one call's exact charge in cents (NULL = settled
+    // before this version, when chargedCents was the call's own rounded-up charge). Additive: older code ignores both.
+    version: 63,
+    up(d) {
+      d.exec(`CREATE TABLE IF NOT EXISTS ai_charge_carry (
+        userId TEXT NOT NULL, payer TEXT NOT NULL CHECK (payer IN ('wallet','bqt')),
+        carryCents TEXT NOT NULL, updatedAt TEXT NOT NULL, PRIMARY KEY (userId, payer)
+      );`);
+      for (const table of ['platform_ai_request', 'web_ai_request']) {
+        if (!(d.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).some(c => c.name === 'chargeExact')) {
+          d.exec(`ALTER TABLE ${table} ADD COLUMN chargeExact TEXT`);
+        }
+      }
+    },
+  },
+  {
+    // Exact unit prices for fixed-price services. exactPrice=1: a call costs units × cost × margin exactly and uses the
+    // account remainder (lib/ai-carry.ts); 0 (default, every row): whole creditsPerUnit as before.
+    // vendorFenPerUnit / fxCnyPerUsd / fxAsOf: the CNY price and the fixed rate behind a cost converted to USD
+    // (international site). Additive: older code ignores these columns and keeps charging creditsPerUnit.
+    // The prices themselves (owner's decision of 2026-12-23) are in lib/gateway/price-migration.ts.
+    version: 64,
+    up(d) {
+      const cols = (d.prepare('PRAGMA table_info(service_pricing)').all() as { name: string }[]).map(c => c.name);
+      if (!cols.includes('exactPrice')) d.exec('ALTER TABLE service_pricing ADD COLUMN exactPrice INTEGER NOT NULL DEFAULT 0');
+      if (!cols.includes('vendorFenPerUnit')) d.exec('ALTER TABLE service_pricing ADD COLUMN vendorFenPerUnit REAL');
+      if (!cols.includes('fxCnyPerUsd')) d.exec('ALTER TABLE service_pricing ADD COLUMN fxCnyPerUsd REAL');
+      if (!cols.includes('fxAsOf')) d.exec('ALTER TABLE service_pricing ADD COLUMN fxAsOf TEXT');
+      applyServicePrices(d, SITE_ID);
+    },
+  },
+  {
+    // What was sold, written down when the order or the App Store subscription is made (lib/order-terms.ts). JSON;
+    // NULL = from before this column. Additive: older code ignores these columns.
+    version: 65,
+    up(d) {
+      for (const [table, column] of [['orders', 'terms'], ['appstore_subscription_account', 'offers'], ['appstore_subscription', 'terms']]) {
+        const cols = (d.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).map(c => c.name);
+        if (!cols.includes(column)) d.exec(`ALTER TABLE ${table} ADD COLUMN ${column} TEXT`);
       }
     },
   },

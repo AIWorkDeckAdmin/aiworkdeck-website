@@ -723,9 +723,9 @@
     "webTemplateBtn": "Unduh template plugin Web",
     "webDocLink": "Mulai cepat SDK",
     "filePick": "Klik untuk memilih paket plugin (.zip)",
-    "priceLabel": "Harga (CNY)",
-    "priceHint": "0 = gratis; kosongkan untuk mempertahankan harga versi sebelumnya. Maksimal CNY 1999. Entri berbayar: Anda menerima [[share.author]]% dari nilai penjualan sebagai Credits (tidak dapat ditarik). {terms}",
-    "priceInvalid": "Harga harus 0 (gratis) atau antara 0,01 dan 1999 CNY",
+    "priceLabel": "Harga ([[price.currency]])",
+    "priceHint": "0 = gratis; kosongkan untuk mempertahankan harga versi sebelumnya. Maksimal [[price.currency]] 1999. Entri berbayar: Anda menerima [[share.author]]% dari nilai penjualan sebagai Credits (tidak dapat ditarik). {terms}",
+    "priceInvalid": "Harga harus 0 (gratis) atau antara 0,01 dan 1999 [[price.currency]]",
     "priceUnavailable": "Pengiriman berbayar belum dibuka di situs ini. {terms}",
     "termsLink": "Lihat Ketentuan, bagian 6.",
     "submitFailed": "Pengiriman gagal",
@@ -830,9 +830,9 @@
       "promptPlaceholder": "# Tinjauan Kontrak Kerja\n\nAnda adalah pengacara Tiongkok (PRC) yang berspesialisasi dalam hukum ketenagakerjaan.\n\n## Alur Kerja\n1. Baca dokumen secara menyeluruh;\n2. Periksa klausa demi klausa: masa percobaan, larangan bersaing, sanksi, jam kerja, pemutusan hubungan kerja;\n3. Untuk setiap masalah: kutip teksnya, jelaskan risikonya, berikan rumusan yang siap ditempel;\n4. Buat memo tinjauan dalam format Word.\n\n## Persyaratan\n- Beri peringkat risiko tinggi / sedang / rendah;\n- Verifikasi setiap undang-undang sebelum mengutipnya;\n- Akui bila tidak yakin; jangan pernah mengarang pasal hukum atau rujukan putusan.",
       "output": "Bentuk hasil akhir (opsional)",
       "outputPlaceholder": "mis. Memo tinjauan berisi penilaian keseluruhan, daftar risiko (kutipan / risiko / rumusan yang disarankan), dan rekomendasi lanjutan.",
-      "price": "Harga (CNY)",
+      "price": "Harga ([[price.currency]])",
       "pricePlaceholder": "0",
-      "priceHint": "0 = gratis. Maksimal CNY 1999. Entri berbayar: Anda menerima [[share.author]]% dari nilai penjualan sebagai Credits (tidak dapat ditarik). {terms}",
+      "priceHint": "0 = gratis. Maksimal [[price.currency]] 1999. Entri berbayar: Anda menerima [[share.author]]% dari nilai penjualan sebagai Credits (tidak dapat ditarik). {terms}",
       "priceUnavailable": "Pengiriman berbayar belum dibuka di situs ini. {terms}",
       "termsLink": "Lihat Ketentuan, bagian 6."
     },
@@ -854,7 +854,7 @@
       "unauthorized": "Silakan masuk terlebih dahulu",
       "generic": "Terjadi kesalahan, silakan coba lagi",
       "invalid_category": "Kategori tidak valid",
-      "invalid_price": "Harga harus 0 (gratis) atau antara CNY 0.01 dan 1999"
+      "invalid_price": "Harga harus 0 (gratis) atau antara [[price.currency]] 0.01 dan 1999"
     },
     "aiAssist": {
       "title": "Biarkan AI menyusun draf skill Anda",
@@ -876,6 +876,7 @@
         "ai_cancelled": "Pembuatan dibatalkan."
       },
       "consent": "Saya memahami bahwa ringkasan ini akan dikirim ke OpenRouter, Inc. (Amerika Serikat) untuk membuat draf, dan saya menyetujui transfer tersebut.",
+      "consentMainland": "Saya memahami bahwa ringkasan ini akan dikirim melalui server [[brand]] di Tiongkok ke titik akses Beijing Alibaba Cloud Model Studio dan diproses oleh penyedia model yang dipilih untuk membuat draf. Lokasi pemrosesan mengikuti penerapan model yang dipilih; sebagian model dapat memproses data di luar Tiongkok daratan. Saya menyetujui transfer tersebut.",
       "consentLink": "Kebijakan Privasi · transfer lintas negara",
       "progress": "Sedang membuat — {chars} karakter sejauh ini, {seconds} detik berlalu",
       "cancel": "Batal",
@@ -883,7 +884,7 @@
       "progressReasoning": "Pemikiran mendalam — {chars} karakter penalaran, {seconds} detik berlalu",
       "modelLabel": "Model",
       "deepHint": "Model berpikir mendalam lebih lambat tetapi lebih menyeluruh — mohon bersabar",
-      "billingCharged": "Penggunaan ini menelan biaya {amount}, dipotong dari saldo Anda",
+      "billingCharged": "Penggunaan ini menelan biaya sekitar {amount}, ditanggung saldo Anda",
       "billingOnHouse": "Penggunaan ini menelan biaya {amount} — saldo tidak cukup, kali ini gratis dari kami",
       "billingBalance": "Saldo {balance}"
     },
@@ -919,7 +920,7 @@
         "publishHint": "Penerbitan akan mencantumkannya di Marketplace."
       },
       "billing": {
-        "charged": "Giliran ini berbiaya {amount}, dipotong dari saldo Anda",
+        "charged": "Giliran ini berbiaya sekitar {amount}, ditanggung saldo Anda",
         "onHouse": "Giliran ini berbiaya {amount} — saldo tidak cukup, kali ini kami yang traktir"
       },
       "balanceLine": "Saldo {balance} · Pembuatan dihitung sesuai biaya aktual, kredit pendaftaran digunakan lebih dulu",
@@ -1141,7 +1142,8 @@
     "recharge": "Isi saldo",
     "ledgerTitle": "Transaksi",
     "ledgerEmpty": "Belum ada transaksi",
-    "aiCarryLine": "Biaya AI kecil dijumlahkan dan dipotong dari saldo Anda dalam sen utuh. Belum dipotong: {amount}.",
+    "aiCarryLine": "Biaya kecil dijumlahkan dan dipotong dari saldo Anda per kelipatan {unit}. Belum dipotong: {amount}.",
+    "searchPriceCorrection": "Koreksi harga pencarian web",
     "colTime": "Waktu",
     "colKind": "Jenis",
     "colAmount": "Jumlah",
@@ -1257,7 +1259,6 @@
       "Catatan transaksi tidak dapat dihapus karena penyimpanannya diwajibkan oleh hukum, tetapi catatan tersebut tidak lagi memuat identitas Anda.",
       "Skill dan plugin yang Anda kirimkan tetap ada di marketplace (dicatat atas nama \"Pengguna yang dihapus\", dan yang berbayar diubah menjadi gratis); salinan yang sudah didistribusikan tidak terpengaruh."
     ],
-    "dangerFactOneSite": "Skill, plugin, dan fitur yang sudah Anda beli tidak dapat dipulihkan.",
     "dangerConfirmHint": "Untuk konfirmasi, ketik nama pengguna Anda dengan tepat:",
     "dangerConfirmPlaceholder": "Ketik nama pengguna Anda",
     "dangerCancel": "Batal",
@@ -1497,7 +1498,8 @@
       "fetchedAt": "Diperbarui {time}"
     },
     "rechargeProTip": "Tips: Personal Pro saat ini hanya {intro}/bln (normal {monthly}/bln) dengan {monthlyCredits} Credits/30 hari dan cloud 3GB.",
-    "rechargeProTipCta": "Pilih Personal Pro [[price.intro]] saja ->"
+    "rechargeProTipCta": "Pilih Personal Pro [[price.intro]] saja ->",
+    "dangerFactOneSite": "Skill, plugin, dan fitur yang sudah Anda beli tidak dapat dipulihkan."
   },
   "purchase": {
     "buy": "Beli",

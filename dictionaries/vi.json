@@ -723,9 +723,9 @@
     "webTemplateBtn": "Tải xuống mẫu plugin Web",
     "webDocLink": "Bắt đầu nhanh với SDK",
     "filePick": "Nhấp để chọn gói plugin (.zip)",
-    "priceLabel": "Giá (CNY)",
-    "priceHint": "0 = miễn phí; để trống để giữ giá của phiên bản trước. Tối đa CNY 1999. Mục trả phí: bạn nhận [[share.author]]% giá trị bán dưới dạng Credits (không thể rút). {terms}",
-    "priceInvalid": "Giá phải là 0 (miễn phí) hoặc từ 0,01 đến 1999 CNY",
+    "priceLabel": "Giá ([[price.currency]])",
+    "priceHint": "0 = miễn phí; để trống để giữ giá của phiên bản trước. Tối đa [[price.currency]] 1999. Mục trả phí: bạn nhận [[share.author]]% giá trị bán dưới dạng Credits (không thể rút). {terms}",
+    "priceInvalid": "Giá phải là 0 (miễn phí) hoặc từ 0,01 đến 1999 [[price.currency]]",
     "priceUnavailable": "Trang này chưa mở nhận nội dung trả phí. {terms}",
     "termsLink": "Xem Điều khoản, mục 6.",
     "submitFailed": "Gửi không thành công",
@@ -830,9 +830,9 @@
       "promptPlaceholder": "# Rà soát hợp đồng lao động\n\nBạn là luật sư Trung Quốc chuyên về luật lao động.\n\n## Quy trình\n1. Đọc toàn bộ tài liệu;\n2. Kiểm tra từng điều khoản: thử việc, cạnh tranh không lường trước, phạt vi phạm, giờ làm việc, chấm dứt hợp đồng;\n3. Với mỗi vấn đề: trích dẫn nội dung, giải thích rủi ro, đưa ra văn bản mẫu có thể dùng ngay;\n4. Tạo biên bản rà soát dưới dạng Word.\n\n## Yêu cầu\n- Phân loại rủi ro cao / trung bình / thấp;\n- Kiểm tra kỹ mọi quy định trước khi trích dẫn;\n- Nói rõ khi không chắc chắn; không bao giờ bịa dẫn chiếu luật án lệ hoặc văn bản pháp luật.",
       "output": "Sản phẩm đầu ra trông như thế nào (tùy chọn)",
       "outputPlaceholder": "VD: Biên bản rà soát với đánh giá tổng thể, danh sách rủi ro (trích dẫn / rủi ro / cách viết đề xuất), và các khuyến nghị bổ sung.",
-      "price": "Giá (CNY)",
+      "price": "Giá ([[price.currency]])",
       "pricePlaceholder": "0",
-      "priceHint": "0 = miễn phí. Tối đa CNY 1999. Mục trả phí: bạn nhận [[share.author]]% giá trị bán dưới dạng Credits (không thể rút). {terms}",
+      "priceHint": "0 = miễn phí. Tối đa [[price.currency]] 1999. Mục trả phí: bạn nhận [[share.author]]% giá trị bán dưới dạng Credits (không thể rút). {terms}",
       "priceUnavailable": "Trang này chưa mở nhận nội dung trả phí. {terms}",
       "termsLink": "Xem Điều khoản, mục 6."
     },
@@ -854,7 +854,7 @@
       "unauthorized": "Vui lòng đăng nhập trước",
       "generic": "Đã xảy ra lỗi, vui lòng thử lại",
       "invalid_category": "Danh mục không hợp lệ",
-      "invalid_price": "Giá phải bằng 0 (miễn phí) hoặc từ CNY 0.01 đến 1999"
+      "invalid_price": "Giá phải bằng 0 (miễn phí) hoặc từ [[price.currency]] 0.01 đến 1999"
     },
     "aiAssist": {
       "title": "Để AI soạn thảo skill cho bạn",
@@ -876,6 +876,7 @@
         "ai_cancelled": "Đã hủy tạo nội dung."
       },
       "consent": "Tôi hiểu rằng bản tóm tắt này sẽ được gửi đến OpenRouter, Inc. (Hoa Kỳ) để tạo bản dự thảo, và tôi đồng ý với việc chuyển dữ liệu này.",
+      "consentMainland": "Tôi hiểu rằng bản tóm tắt này sẽ được gửi qua máy chủ Trung Quốc của [[brand]] tới điểm truy cập Bắc Kinh của Alibaba Cloud Model Studio và do nhà cung cấp mô hình đã chọn xử lý để tạo bản dự thảo. Nơi xử lý theo thông tin triển khai của mô hình đã chọn; một số mô hình có thể xử lý dữ liệu ngoài Trung Quốc đại lục. Tôi đồng ý với việc chuyển dữ liệu này.",
       "consentLink": "Chính sách Quyền riêng tư · chuyển dữ liệu xuyên biên giới",
       "progress": "Đang tạo — đã có {chars} ký tự, đã trôi qua {seconds} giây",
       "cancel": "Hủy",
@@ -883,7 +884,7 @@
       "progressReasoning": "Suy nghĩ sâu — {chars} ký tự suy luận, đã trôi qua {seconds} giây",
       "modelLabel": "Mô hình",
       "deepHint": "Mô hình suy nghĩ sâu chậm hơn nhưng kỹ lưỡng hơn — vui lòng kiên nhẫn",
-      "billingCharged": "Lần chạy này tốn {amount}, đã được trừ từ số dư của bạn",
+      "billingCharged": "Lần chạy này tốn khoảng {amount}, tính vào số dư của bạn",
       "billingOnHouse": "Lần chạy này tốn {amount} — số dư không đủ, lần này miễn phí cho bạn",
       "billingBalance": "Số dư {balance}"
     },
@@ -919,7 +920,7 @@
         "publishHint": "Việc xuất bản sẽ đưa nó lên Chợ ứng dụng."
       },
       "billing": {
-        "charged": "Lượt này tốn {amount}, được trừ từ số dư của bạn",
+        "charged": "Lượt này tốn khoảng {amount}, tính vào số dư của bạn",
         "onHouse": "Lượt này tốn {amount} — số dư không đủ, lần này chúng tôi mời"
       },
       "balanceLine": "Số dư {balance} · Việc tạo nội dung được tính theo chi phí thực tế, tín dụng đăng ký được dùng trước",
@@ -1141,7 +1142,8 @@
     "recharge": "Nạp tiền",
     "ledgerTitle": "Giao dịch",
     "ledgerEmpty": "Chưa có giao dịch nào",
-    "aiCarryLine": "Các khoản phí AI nhỏ được cộng dồn và trừ vào số dư của bạn theo từng xu tròn. Chưa trừ: {amount}.",
+    "aiCarryLine": "Các khoản phí nhỏ được cộng dồn và trừ vào số dư của bạn theo từng bước {unit}. Chưa trừ: {amount}.",
+    "searchPriceCorrection": "Điều chỉnh giá tìm kiếm web",
     "colTime": "Thời gian",
     "colKind": "Loại",
     "colAmount": "Số tiền",
@@ -1257,7 +1259,6 @@
       "Bản ghi giao dịch không thể xóa vì luật yêu cầu phải lưu giữ, nhưng chúng sẽ không còn chứa danh tính của bạn.",
       "Kỹ năng và plugin bạn đã gửi sẽ vẫn còn trong marketplace (được ghi cho \"Người dùng đã xóa\", các mục trả phí sẽ chuyển thành miễn phí); các bản sao đã được phân phối không bị ảnh hưởng."
     ],
-    "dangerFactOneSite": "Kỹ năng, plugin và tính năng bạn đã mua không thể khôi phục.",
     "dangerConfirmHint": "Để xác nhận, hãy nhập tên người dùng của bạn chính xác:",
     "dangerConfirmPlaceholder": "Nhập tên người dùng của bạn",
     "dangerCancel": "Hủy",
@@ -1497,7 +1498,8 @@
       "fetchedAt": "Cập nhật {time}"
     },
     "rechargeProTip": "Mẹo: Personal Pro hiện chỉ {intro}/tháng (giá gốc {monthly}/tháng), có {monthlyCredits} Credits/30 ngày và 3GB đám mây.",
-    "rechargeProTipCta": "Chọn Personal Pro với [[price.intro]] ->"
+    "rechargeProTipCta": "Chọn Personal Pro với [[price.intro]] ->",
+    "dangerFactOneSite": "Kỹ năng, plugin và tính năng bạn đã mua không thể khôi phục."
   },
   "purchase": {
     "buy": "Mua",

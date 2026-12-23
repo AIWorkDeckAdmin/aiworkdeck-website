@@ -723,9 +723,9 @@
     "webTemplateBtn": "Web eklenti şablonunu indirin",
     "webDocLink": "SDK hızlı başlangıç",
     "filePick": "Eklenti paketini (.zip) seçmek için tıklayın",
-    "priceLabel": "Fiyat (CNY)",
-    "priceHint": "0 = ücretsiz; önceki sürümün fiyatını korumak için boş bırakın. En fazla CNY 1999. Ücretli öğeler: satış tutarının %[[share.author]]’ini Credits olarak alırsınız (çekilemez). {terms}",
-    "priceInvalid": "Fiyat 0 (ücretsiz) olmalı ya da 0,01 ile 1999 CNY arasında olmalıdır",
+    "priceLabel": "Fiyat ([[price.currency]])",
+    "priceHint": "0 = ücretsiz; önceki sürümün fiyatını korumak için boş bırakın. En fazla [[price.currency]] 1999. Ücretli öğeler: satış tutarının %[[share.author]]’ini Credits olarak alırsınız (çekilemez). {terms}",
+    "priceInvalid": "Fiyat 0 (ücretsiz) olmalı ya da 0,01 ile 1999 [[price.currency]] arasında olmalıdır",
     "priceUnavailable": "Bu sitede ücretli gönderimler henüz açık değil. {terms}",
     "termsLink": "Koşullar, bölüm 6’ya bakın.",
     "submitFailed": "Gönderim başarısız oldu",
@@ -830,9 +830,9 @@
       "promptPlaceholder": "# İş Sözleşmesi İncelemesi\n\nİş hukukunda uzmanlaşmış bir Çin Halk Cumhuriyeti avukatsınız.\n\n## İş Akışı\n1. Belgeyi baştan sona okuyun;\n2. Madde madde kontrol edin: deneme süresi, rekabet yasağı, cezalar, çalışma saatleri, fesih;\n3. Her sorun için: metni alıntılayın, riski açıklayın, yapıştırmaya hazır ifade verin;\n4. Word formatında bir inceleme notu hazırlayın.\n\n## Gereksinimler\n- Riskleri yüksek / orta / düşük olarak derecelendirin;\n- Atıf yapmadan önce her yasal hükmü doğrulayın;\n- Emin olmadığınızda bunu söyleyin; asla yasa veya içtihat referansı uydurmayın.",
       "output": "Teslim edilecek çıktı nasıl görünüyor (isteğe bağlı)",
       "outputPlaceholder": "örn. Genel bir değerlendirme, risk listesi (alıntı / risk / önerilen ifade) ve ek öneriler içeren bir inceleme notu.",
-      "price": "Fiyat (CNY)",
+      "price": "Fiyat ([[price.currency]])",
       "pricePlaceholder": "0",
-      "priceHint": "0 = ücretsiz. En fazla CNY 1999. Ücretli öğeler: satış tutarının %[[share.author]]’ini Credits olarak alırsınız (çekilemez). {terms}",
+      "priceHint": "0 = ücretsiz. En fazla [[price.currency]] 1999. Ücretli öğeler: satış tutarının %[[share.author]]’ini Credits olarak alırsınız (çekilemez). {terms}",
       "priceUnavailable": "Bu sitede ücretli gönderimler henüz açık değil. {terms}",
       "termsLink": "Koşullar, bölüm 6’ya bakın."
     },
@@ -854,7 +854,7 @@
       "unauthorized": "Lütfen önce oturum açın",
       "generic": "Bir şeyler ters gitti, lütfen tekrar deneyin",
       "invalid_category": "Geçersiz kategori",
-      "invalid_price": "Fiyat 0 (ücretsiz) veya 0,01 ile 1999 CNY arasında olmalıdır"
+      "invalid_price": "Fiyat 0 (ücretsiz) veya 0,01 ile 1999 [[price.currency]] arasında olmalıdır"
     },
     "aiAssist": {
       "title": "Yapay zekâ sizin için beceriyi taslak haline getirsine",
@@ -876,6 +876,7 @@
         "ai_cancelled": "Oluşturma iptal edildi."
       },
       "consent": "Bu özetin taslağı oluşturmak için OpenRouter, Inc.'e (ABD) gönderileceğini anlıyor ve bu aktarıma onay veriyorum.",
+      "consentMainland": "Bu özetin, taslağı oluşturmak için [[brand]]’in Çin sunucusu üzerinden Alibaba Cloud Model Studio’nun Pekin erişim noktasına gönderileceğini ve seçilen modelin sağlayıcısı tarafından işleneceğini anlıyorum. İşleme yeri seçilen modelin dağıtım bilgisine bağlıdır; bazı modeller verileri Çin ana karası dışında işleyebilir. Bu aktarıma onay veriyorum.",
       "consentLink": "Gizlilik Politikası · sınır ötesi veri aktarımları",
       "progress": "Oluşturuluyor — şu ana kadar {chars} karakter, {seconds} sn geçti",
       "cancel": "İptal",
@@ -883,7 +884,7 @@
       "progressReasoning": "Derin düşünme — {chars} akıl yürütme karakteri, {seconds} sn geçti",
       "modelLabel": "Model",
       "deepHint": "Derin düşünen modeller daha yavaş ama daha kapsamlıdır — lütfen sabırlı olun",
-      "billingCharged": "Bu çalıştırma {amount} tutarındaydı, bakiyenizden düşüldü",
+      "billingCharged": "Bu çalıştırma yaklaşık {amount} tuttu, bakiyenizden ödenir",
       "billingOnHouse": "Bu çalıştırma {amount} tutarındaydı — bakiye yetersiz, bu sefer bizden",
       "billingBalance": "Bakiye {balance}"
     },
@@ -919,7 +920,7 @@
         "publishHint": "Yayınlamak, onu Marketplace'te listeler."
       },
       "billing": {
-        "charged": "Bu tur {amount} tuttu, bakiyenizden düşüldü",
+        "charged": "Bu tur yaklaşık {amount} tuttu, bakiyenizden ödenir",
         "onHouse": "Bu tur {amount} tuttu — bakiye yetersiz, bu sefer bizden"
       },
       "balanceLine": "Bakiye {balance} · Oluşturma gerçek maliyete göre ölçülür, önce kayıt kredileri kullanılır",
@@ -1141,7 +1142,8 @@
     "recharge": "Bakiye yükle",
     "ledgerTitle": "İşlemler",
     "ledgerEmpty": "Henüz işlem yok",
-    "aiCarryLine": "Küçük yapay zekâ ücretleri toplanır ve bakiyenizden tam sent olarak düşülür. Henüz düşülmedi: {amount}.",
+    "aiCarryLine": "Küçük ücretler toplanır ve bakiyenizden {unit} adımlarla düşülür. Henüz düşülmedi: {amount}.",
+    "searchPriceCorrection": "Web araması fiyat düzeltmesi",
     "colTime": "Zaman",
     "colKind": "Tür",
     "colAmount": "Tutar",
@@ -1257,7 +1259,6 @@
       "İşlem kayıtları, yasal saklama gereklilikleri nedeniyle silinemez, ancak artık kimliğinizi taşımaz.",
       "Gönderdiğiniz Skill ve eklentiler pazar yerinde kalır (\"Silinmiş kullanıcı\" adına atfedilir ve ücretli olanlar ücretsize çevrilir); halihazırda dağıtılmış kopyalar etkilenmez."
     ],
-    "dangerFactOneSite": "Satın aldığınız Skill, eklenti ve özellikler kurtarılamaz.",
     "dangerConfirmHint": "Onaylamak için kullanıcı adınızı tam olarak yazın:",
     "dangerConfirmPlaceholder": "Kullanıcı adınızı yazın",
     "dangerCancel": "İptal",
@@ -1497,7 +1498,8 @@
       "fetchedAt": "{time} güncellendi"
     },
     "rechargeProTip": "İpucu: Personal Pro şu an ayda {intro} (normal {monthly}/ay) olup 30 günde {monthlyCredits} Credits ve 3GB bulut içerir.",
-    "rechargeProTipCta": "[[price.intro]] ile Personal Pro Al ->"
+    "rechargeProTipCta": "[[price.intro]] ile Personal Pro Al ->",
+    "dangerFactOneSite": "Satın aldığınız Skill, eklenti ve özellikler kurtarılamaz."
   },
   "purchase": {
     "buy": "Satın al",

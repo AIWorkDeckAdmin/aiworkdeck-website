@@ -1,5 +1,6 @@
 'use client';
 
+import { AUTHOR_PERCENT } from '@/lib/features';
 import { useAdminSite } from './AdminWorkspace';
 
 import { useCallback, useEffect, useState } from 'react';
@@ -196,6 +197,10 @@ interface PricingRowView {
     creditsPerUnit: number;
     maxUnitsPerCall: number;
     enabled: boolean;
+    exactPrice: boolean;
+    vendorFenPerUnit: number | null;
+    fxCnyPerUsd: number | null;
+    fxAsOf: string | null;
     updatedAt: string;
 }
 
@@ -216,6 +221,7 @@ interface PricingDraft {
     margin: string;
     maxUnits: string;
     enabled: boolean;
+    exactPrice: boolean;
 }
 
 const UNIT_LABEL: Record<string, string> = {
@@ -234,7 +240,9 @@ const UNIT_LABEL: Record<string, string> = {
  * Math.ceil」——改回 Math.round 会让后台显示的单价比实际扣的少一分，
  * 而调价的人只会相信自己屏幕上那个数。
  */
-function derivedCredits(cost: number, margin: number): number {
+function derivedCredits(cost: number, margin: number, exact = false): number {
+    // 精确单价不取整，累计到整分再扣；toFixed 只去掉浮点尾巴
+    if (exact) return Number((cost * margin).toFixed(6));
     return Math.max(0, Math.ceil(cost * margin));
 }
 
@@ -317,6 +325,7 @@ export function AdminPanel({ bailianManaged }: { bailianManaged: string }) {
                         margin: String(r.marginMultiplier),
                         maxUnits: String(r.maxUnitsPerCall),
                         enabled: r.enabled,
+                        exactPrice: r.exactPrice,
                     },
                 ])
             )
@@ -556,6 +565,7 @@ export function AdminPanel({ bailianManaged }: { bailianManaged: string }) {
                 marginMultiplier: margin,
                 maxUnitsPerCall: maxUnits,
                 enabled: draft.enabled,
+                exactPrice: draft.exactPrice,
             }),
         });
         const d = await res.json().catch(() => ({}));
@@ -564,7 +574,7 @@ export function AdminPanel({ bailianManaged }: { bailianManaged: string }) {
             setPricingMsg(`${id} 保存失败${d.field ? `（${d.field} 不合法）` : ''}`);
             return;
         }
-        setPricingMsg(`${id} 已保存：${d.row.creditsPerUnit} 分/${UNIT_LABEL[d.row.unit] ?? d.row.unit}`);
+        setPricingMsg(`${id} 已保存：${derivedCredits(d.row.costCentsPerUnit, d.row.marginMultiplier, d.row.exactPrice)} 分/${UNIT_LABEL[d.row.unit] ?? d.row.unit}`);
         loadPricing();
     };
 
@@ -1356,7 +1366,7 @@ export function AdminPanel({ bailianManaged }: { bailianManaged: string }) {
                             <SectionHeader
                                 eyebrow="商业化"
                                 title="商品与购买"
-                                description="最近 50 笔成交流水，含创作者与平台的七三分成拆账。"
+                                description={`最近 50 笔成交流水，含创作者与平台的${AUTHOR_PERCENT === 70 ? '七三' : ''}分成拆账。`}
                             />
                             <Panel padded={false}>
                                 {!commerce ? (
@@ -1423,7 +1433,7 @@ export function AdminPanel({ bailianManaged }: { bailianManaged: string }) {
                             <SectionHeader
                                 eyebrow="商业化"
                                 title="收益结算"
-                                description="分成已改为即时入账：成交时按 70% 直接发为创作者的 Credits（reward 批次，不可提现、24 个月有效），无需人工打款。下表为对账视图；若因历史遗留出现「待结算」，「补结算」会一次性把该创作者的欠账补发成 Credits 并写入 admin_audit。"
+                                description={`分成已改为即时入账：成交时按 ${AUTHOR_PERCENT}% 直接发为创作者的 Credits（reward 批次，不可提现、24 个月有效），无需人工打款。下表为对账视图；若因历史遗留出现「待结算」，「补结算」会一次性把该创作者的欠账补发成 Credits 并写入 admin_audit。`}
                             />
                             {settleMsg && <Notice>{settleMsg}</Notice>}
                             {!commerce ? (
@@ -1606,6 +1616,7 @@ export function AdminPanel({ bailianManaged }: { bailianManaged: string }) {
                                                     <th className={TH_RIGHT}>售价（分）</th>
                                                     <th className={TH_RIGHT}>毛利率</th>
                                                     <th className={TH}>开放</th>
+                                                    <th className={TH}>取整</th>
                                                     <th className={TH_RIGHT}>操作</th>
                                                 </tr>
                                             </Thead>
@@ -1619,13 +1630,14 @@ export function AdminPanel({ bailianManaged }: { bailianManaged: string }) {
                                                     const valid = Number.isFinite(cost) && Number.isFinite(margin) && cost >= 0 && margin > 0;
                                                     // 派生单价与毛利率跟着输入实时走：调价的人当场看到「这个价我赚多少」，
                                                     // 而不是保存完再回头算——按分取整之后，名义加价率和实际毛利常常不是一回事。
-                                                    const credits = valid ? derivedCredits(cost, margin) : null;
+                                                    const credits = valid ? derivedCredits(cost, margin, draft.exactPrice) : null;
                                                     const rate = credits === null ? null : grossMarginRate(cost, credits);
                                                     const dirty =
                                                         String(r.costCentsPerUnit) !== draft.cost ||
                                                         String(r.marginMultiplier) !== draft.margin ||
                                                         String(r.maxUnitsPerCall) !== draft.maxUnits ||
-                                                        r.enabled !== draft.enabled;
+                                                        r.enabled !== draft.enabled ||
+                                                        r.exactPrice !== draft.exactPrice;
                                                     const patch = (p: Partial<PricingDraft>) =>
                                                         setPricingDrafts(prev => ({ ...prev, [id]: { ...prev[id], ...p } }));
                                                     return (
@@ -1635,6 +1647,11 @@ export function AdminPanel({ bailianManaged }: { bailianManaged: string }) {
                                                                 <span className="block font-mono text-[11px] text-neutral-gray-medium mt-0.5">
                                                                     {r.op} · 每{UNIT_LABEL[r.unit] ?? r.unit}
                                                                 </span>
+                                                                {r.fxCnyPerUsd !== null && (
+                                                                    <span className="block text-[11px] text-neutral-gray-medium mt-0.5">
+                                                                        人民币 {r.vendorFenPerUnit} 分 ÷ {r.fxCnyPerUsd}（{r.fxAsOf} 汇率）
+                                                                    </span>
+                                                                )}
                                                             </td>
                                                             <td className={TD_NUM}>
                                                                 <Input
@@ -1661,7 +1678,7 @@ export function AdminPanel({ bailianManaged }: { bailianManaged: string }) {
                                                                 <span className="font-bold text-neutral-dark-bg">
                                                                     {credits ?? '—'}
                                                                 </span>
-                                                                {credits !== null && credits !== r.creditsPerUnit && (
+                                                                {credits !== null && !draft.exactPrice && credits !== r.creditsPerUnit && (
                                                                     <span className="block text-[11px] text-neutral-gray-medium mt-0.5">
                                                                         原 {r.creditsPerUnit}
                                                                     </span>
@@ -1684,6 +1701,15 @@ export function AdminPanel({ bailianManaged }: { bailianManaged: string }) {
                                                                     <StatusDot tone={draft.enabled ? 'ok' : 'muted'}>
                                                                         {draft.enabled ? '开放' : '未开放'}
                                                                     </StatusDot>
+                                                                </button>
+                                                            </td>
+                                                            <td className={TD}>
+                                                                <button
+                                                                    onClick={() => patch({ exactPrice: !draft.exactPrice })}
+                                                                    title="精确：按成本 × 加价率计，不足一分的累计到下次再扣；进位：每次向上取整到分"
+                                                                    className="text-sm"
+                                                                >
+                                                                    {draft.exactPrice ? '精确累计' : '进位到分'}
                                                                 </button>
                                                             </td>
                                                             <td className={`${TD} text-right`}>

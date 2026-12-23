@@ -750,9 +750,9 @@
     "webTemplateBtn": "Download Web plugin template",
     "webDocLink": "SDK quick start",
     "filePick": "Click to choose the plugin package (.zip)",
-    "priceLabel": "Price (CNY)",
-    "priceHint": "0 = free; leave blank to keep the previous version’s price. Up to CNY 1999. Paid entries: you receive [[share.author]]% of the sale as Credits (not withdrawable). {terms}",
-    "priceInvalid": "Price must be 0 (free) or between 0.01 and 1999 CNY",
+    "priceLabel": "Price ([[price.currency]])",
+    "priceHint": "0 = free; leave blank to keep the previous version’s price. Up to [[price.currency]] 1999. Paid entries: you receive [[share.author]]% of the sale as Credits (not withdrawable). {terms}",
+    "priceInvalid": "Price must be 0 (free) or between 0.01 and 1999 [[price.currency]]",
     "priceUnavailable": "Paid submissions aren’t open on this site yet. {terms}",
     "termsLink": "See the Terms, section 6.",
     "submitFailed": "Submission failed",
@@ -857,9 +857,9 @@
       "promptPlaceholder": "# Employment Contract Review\n\nYou are a PRC lawyer specialising in labour law.\n\n## Workflow\n1. Read the document in full;\n2. Check clause by clause: probation, non-compete, penalties, working hours, termination;\n3. For each issue: quote the text, explain the risk, give ready-to-paste wording;\n4. Produce a Word review memo.\n\n## Requirements\n- Grade risks high / medium / low;\n- Verify every statute before citing it;\n- Say so when unsure; never invent law or case references.",
       "output": "What the deliverable looks like (optional)",
       "outputPlaceholder": "e.g. A review memo with an overall assessment, a risk list (quote / risk / suggested wording), and further recommendations.",
-      "price": "Price (CNY)",
+      "price": "Price ([[price.currency]])",
       "pricePlaceholder": "0",
-      "priceHint": "0 = free. Up to CNY 1999. Paid entries: you receive [[share.author]]% of the sale as Credits (not withdrawable). {terms}",
+      "priceHint": "0 = free. Up to [[price.currency]] 1999. Paid entries: you receive [[share.author]]% of the sale as Credits (not withdrawable). {terms}",
       "priceUnavailable": "Paid submissions aren’t open on this site yet. {terms}",
       "termsLink": "See the Terms, section 6."
     },
@@ -881,7 +881,7 @@
       "unauthorized": "Please sign in first",
       "generic": "Something went wrong, please retry",
       "invalid_category": "Invalid category",
-      "invalid_price": "Price must be 0 (free) or between CNY 0.01 and 1999"
+      "invalid_price": "Price must be 0 (free) or between [[price.currency]] 0.01 and 1999"
     },
     "aiAssist": {
       "title": "Let AI draft your skill",
@@ -903,6 +903,7 @@
         "ai_cancelled": "Generation canceled."
       },
       "consent": "I understand this brief will be sent to OpenRouter, Inc. (United States) to generate the draft, and I consent to that transfer.",
+      "consentMainland": "I understand this brief will be sent through [[brand]]'s China server to Alibaba Cloud Model Studio's Beijing endpoint, and processed by the actual provider of the selected model to generate the draft. Processing follows the selected model's deployment information; some models may process data outside mainland China. I consent to that transfer.",
       "consentLink": "Privacy Policy · cross-border transfers",
       "progress": "Generating — {chars} characters so far, {seconds}s elapsed",
       "cancel": "Cancel",
@@ -910,7 +911,7 @@
       "progressReasoning": "Deep thinking — {chars} reasoning characters, {seconds}s elapsed",
       "modelLabel": "Model",
       "deepHint": "Deep-thinking models are slower but more thorough — please be patient",
-      "billingCharged": "This run cost {amount}, deducted from your balance",
+      "billingCharged": "This run cost about {amount}, covered by your balance",
       "billingOnHouse": "This run cost {amount} — balance insufficient, on the house this time",
       "billingBalance": "Balance {balance}"
     },
@@ -946,7 +947,7 @@
         "publishHint": "Publishing lists it on the Marketplace."
       },
       "billing": {
-        "charged": "This turn cost {amount}, deducted from your balance",
+        "charged": "This turn cost about {amount}, covered by your balance",
         "onHouse": "This turn cost {amount} — balance insufficient, on the house this time"
       },
       "balanceLine": "Balance {balance} · Generation is metered at actual cost, sign-up credits are used first",
@@ -1171,7 +1172,8 @@
     "recharge": "Top up",
     "ledgerTitle": "Transactions",
     "ledgerEmpty": "No transactions yet",
-    "aiCarryLine": "Small AI charges are added up and taken from your balance in whole cents. Not yet deducted: {amount}.",
+    "aiCarryLine": "Small charges are added up and taken from your balance in steps of {unit}. Not yet deducted: {amount}.",
+    "searchPriceCorrection": "Web search price correction",
     "colTime": "Time",
     "colKind": "Type",
     "colAmount": "Amount",
@@ -1287,7 +1289,6 @@
       "Transaction records cannot be deleted, as retention is required by law, but they no longer carry your identity.",
       "Skills and plugins you submitted stay in the marketplace (credited to \"Deleted user\", and paid ones switched to free); copies already distributed are unaffected."
     ],
-    "dangerFactOneSite": "Skills, plugins and features you have bought cannot be recovered.",
     "dangerConfirmHint": "To confirm, type your username exactly:",
     "dangerConfirmPlaceholder": "Type your username",
     "dangerCancel": "Cancel",
@@ -1527,7 +1528,8 @@
       "fetchedAt": "Updated {time}"
     },
     "rechargeProTip": "Tip: Personal Pro is {intro}/mo right now (regularly {monthly}/mo) and includes {monthlyCredits} Credits per 30 days, 3GB cloud storage, and unlimited clipboard.",
-    "rechargeProTipCta": "Get Personal Pro for [[price.intro]] instead ->"
+    "rechargeProTipCta": "Get Personal Pro for [[price.intro]] instead ->",
+    "dangerFactOneSite": "Skills, plugins and features you have bought cannot be recovered."
   },
   "purchase": {
     "buy": "Buy",
