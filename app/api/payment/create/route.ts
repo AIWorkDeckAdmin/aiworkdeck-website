@@ -14,11 +14,13 @@ import { getProIntroQuote, isProSku, validateProPurchase } from '@/lib/pro-produ
 import { isPluginSubSku, validatePluginSubPurchase } from '@/lib/plugin-subscriptions';
 import { checkProPurchaseGate, normalizeLegacyProSku } from '@/lib/pro-purchase-flag';
 import { getPaymentAdapter } from '@/lib/payments';
-import { siteConfig } from '@/lib/site-config';
+import { siteConfig, brandOrigins } from '@/lib/site-config';
 import { getDb } from '@/lib/db';
 import { toBaseLocale } from '@/i18n-config';
 import { pickLangText, resolveRequestLocale } from '@/lib/api-locale';
 import { SITE_SAAS_PRICING } from '@/lib/saas-pricing';
+import { brandName } from '@/lib/brand';
+import { DONATIONS } from '@/lib/features';
 
 const VALID_KINDS: OrderKind[] = ['recharge', 'purchase', 'support', 'subscription'];
 const ANON_SUPPORT_MAX_CENTS = 50000; // 匿名打赏上限 500 本站货币单位；登录用户打赏不设上限（dev-board#761）
@@ -36,7 +38,7 @@ export async function POST(request: NextRequest) {
     // 桌面端充值不带 description：缺省文案按类型给，充值不能显示成打赏（dev-board#1951）。
     let description: string = body.description ?? (kind === 'recharge'
       ? t('钱包充值', 'Wallet top-up')
-      : t('支持 AI WorkDeck', 'Support AI WorkDeck'));
+      : t(`支持 ${brandName('zh')}`, `Support ${brandName('en')}`));
     const idempotencyKey: string | null =
       typeof body.idempotencyKey === 'string' &&
       body.idempotencyKey.length > 0 &&
@@ -48,11 +50,11 @@ export async function POST(request: NextRequest) {
     if (!Number.isSafeInteger(amount) || amount <= 0) {
       return NextResponse.json({ error: t('金额必须为正整数（单位分）', 'Amount must be a positive integer (in minor units)') }, { status: 400 });
     }
+    if (!VALID_KINDS.includes(kind) || (kind === 'support' && !DONATIONS)) {
+      return NextResponse.json({ error: t('无效的订单类型', 'Invalid order kind') }, { status: 400 });
+    }
     if (kind === 'support' && siteConfig.paymentChannel === 'stripe' && amount < 100) {
       return NextResponse.json({ error: 'Minimum donation is USD $1.00' }, { status: 400 });
-    }
-    if (!VALID_KINDS.includes(kind)) {
-      return NextResponse.json({ error: t('无效的订单类型', 'Invalid order kind') }, { status: 400 });
     }
     if (typeof description !== 'string' || description.length === 0 || description.length > 127) {
       return NextResponse.json({ error: t('无效的订单描述', 'Invalid order description') }, { status: 400 });
@@ -216,7 +218,7 @@ export async function POST(request: NextRequest) {
     // Pro / 插件周期通行证同理：付完要回到建单时的账户页，才能确认订单、看到权益。
     if ((kind === 'support' || kind === 'subscription') && adapter.id === 'stripe') {
       const host = request.headers.get('host')?.toLowerCase();
-      if (host && ['workdeck.ai', 'www.workdeck.ai', 'aiworkdeck.us', 'www.aiworkdeck.us'].includes(host)) {
+      if (host && brandOrigins('intl').includes(`https://${host}`)) {
         baseUrl = `https://${host}`;
       }
     }

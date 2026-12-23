@@ -3,6 +3,7 @@ import type { NextRequest } from 'next/server';
 import {
     extractGeoCountry,
     i18n,
+    isLocaleNotOffered,
     LANG_COOKIE,
     matchCountryToLocale,
     matchLanguageTagToLocale,
@@ -10,6 +11,7 @@ import {
 import Negotiator from 'negotiator';
 import { SITE_ID } from '@/lib/site-config';
 import { isWishPath, WISH_URL } from '@/lib/wish-link';
+import { isOffered } from '@/lib/features';
 
 export function resolveRequestLocale(request: NextRequest): string {
     const cookieLang = request.cookies.get(LANG_COOKIE)?.value;
@@ -93,7 +95,8 @@ function handleApiCors(request: NextRequest): NextResponse {
  * 被 locale 重定向补成 `/zh/captcha-embed` 会落进 `[lang]` 路由 404，
  * 而且 iframe 里跟随的每一跳都是桌面端登录页上的一次白屏。
  */
-const LOCALE_FREE_PAGES = ['/captcha-embed', '/mobile-account', '/web', '/app'];
+// /update/ holds files for installed apps, served by nginx (docs/self-hosting.md). A request that arrives here gets a plain 404.
+const LOCALE_FREE_PAGES = ['/captcha-embed', '/mobile-account', '/web', '/app', '/update'];
 
 /** 跨站链接带的参数：?site=<id>。命中即种 cookie；手机公开页面保留参数。 */
 const SITE_COOKIE = 'awd_site';
@@ -159,6 +162,12 @@ export function middleware(request: NextRequest) {
         return NextResponse.next();
     }
 
+    // Pages the brand leaves out (lib/features.ts): show the site's own 404 page.
+    const [, first = '', ...tail] = pathname.split('/');
+    if ((i18n.locales as readonly string[]).includes(first) && !isOffered(`/${tail.join('/')}`)) {
+        return NextResponse.rewrite(new URL(`/${first}/not-offered`, request.url));
+    }
+
     // Check if there is any supported locale in the pathname
     const pathnameIsMissingLocale = i18n.locales.every(
         (locale) => !pathname.startsWith(`/${locale}/`) && pathname !== `/${locale}`
@@ -173,6 +182,12 @@ export function middleware(request: NextRequest) {
             const url = request.nextUrl.clone();
             url.pathname = `/${alias}${rest.length ? `/${rest.join('/')}` : ''}`;
             return NextResponse.redirect(url, 308);
+        }
+        // Old or foreign links to a language the brand does not offer. Not permanent: it may offer it later.
+        if (isLocaleNotOffered(first)) {
+            const url = request.nextUrl.clone();
+            url.pathname = `/${[resolveRequestLocale(request), ...rest].join('/')}`;
+            return NextResponse.redirect(url);
         }
     }
 
