@@ -54,6 +54,7 @@ import {
   wxvpAdapter,
 } from '@/lib/payments';
 import { deleteAccount } from '@/lib/account-deletion';
+import { payableHere } from '@/lib/order-terms';
 import { siteConfig } from '@/lib/site-config';
 import { phoneIsAccount } from '@/lib/phone-policy';
 import { emailIsAccount } from '@/lib/mail-policy';
@@ -460,10 +461,11 @@ async function handleCreateRecharge(
     // 同一把键换个金额 = 调用方的键复用错了，不能让它复用出一张金额不符的单。
     // 换个通道同理：订单上记的 channel 决定回调/回查走哪条路，中途改它等于
     // 让一张扫码单去认虚拟支付的结算（settleFromChannel 会拦，但那已经太晚）。
+    // 别的品牌、站点或币种的单（整库复制过来的）同样不再提供付款；调用方会让用户重新下单。
     if (
       existing.amount !== amountCents ||
       existing.kind !== 'recharge' ||
-      existing.channel !== adapter.id ||
+      !payableHere(existing, adapter) ||
       // 内购单的档位也钉在幂等键上：同一把键换个 productId，回来确认时
       // `productId == order.skuId` 那条校验必然失败，与其让它在付完钱之后炸，
       // 不如在这里就说清楚是键复用错了。
@@ -562,6 +564,12 @@ async function handleCreateRecharge(
     });
   }
 
+  if (charge.channel === 'stripe' && charge.present === 'finished') {
+    // 已付过的收银台：到账就结算，在途就等，绝不再开一个
+    const paid = charge.settlement.paid && settleFromChannel(charge.settlement).ok;
+    return fail(409, paid ? 'order_already_paid' : 'payment_processing', { outTradeNo });
+  }
+
   if (charge.channel === 'stripe') {
     // Session id 落库：Stripe 无法按 client_reference_id 反查 Session，
     // 回查（queryCharge）只能靠这个引用
@@ -616,7 +624,7 @@ async function handleCreatePro(userId: string, body: Record<string, unknown>): P
     if (
       existing.amount !== quote.amountCents ||
       existing.kind !== 'subscription' ||
-      existing.channel !== wxpayAppAdapter.id ||
+      !payableHere(existing, wxpayAppAdapter) ||
       existing.skuId !== quote.skuId
     ) {
       return fail(409, 'idempotency_conflict', { outTradeNo: existing.outTradeNo });
